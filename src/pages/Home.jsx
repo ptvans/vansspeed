@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import heroImage from '../images/about/DSC09710-2048x1365.jpg'
 import './Home.css'
 
 function Home() {
   return (
     <div className="home">
-      <section className="hero">
+      <section className="hero" style={{ backgroundImage: `url(${heroImage})` }}>
+        <div className="hero-overlay"></div>
         <div className="container">
           <div className="hero-content">
             <h1>Van's Speed Shop</h1>
