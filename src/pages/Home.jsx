@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import heroImage from '../images/about/DSC09710-2048x1365.jpg'
+import logoCropped from '../images/logos/logo-cropped.png'
 import './Home.css'
 
 function Home() {
@@ -9,18 +10,15 @@ function Home() {
         <div className="hero-overlay"></div>
         <div className="container">
           <div className="hero-content">
-            <h1>Van's Speed Shop</h1>
+            <img src={logoCropped} alt="Van's Speed Shop" className="hero-logo" />
             <h2>Automotive Restoration & Concierge Services</h2>
             <p className="hero-text">
               Expert vintage car restoration and specialized concierge car buying services.
               From classic restorations to finding your dream vehicle anywhere in the country.
             </p>
             <div className="hero-buttons">
-              <Link to="/restoration" className="btn">
-                View Our Work
-              </Link>
-              <Link to="/concierge" className="btn btn-secondary">
-                Concierge Service
+              <Link to="/tbd" className="btn">
+                Get in Touch
               </Link>
             </div>
           </div>
@@ -36,18 +34,18 @@ function Home() {
               <p>
                 Professional restoration services for classic and vintage automobiles.
                 We bring your automotive dreams back to life with meticulous attention
-                to detail and craftsmanship.
+                to detail.
               </p>
               <Link to="/restoration" className="learn-more">
-                View Portfolio →
+                View Vehicles →
               </Link>
             </div>
             <div className="service-card">
               <h3>Concierge Car Buying</h3>
               <p>
                 Let us find your perfect vehicle. We locate unique and hard-to-find
-                cars throughout the country and facilitate the entire purchase and
-                delivery process.
+                cars throughout the country and facilitate purchase and
+                delivery.
               </p>
               <Link to="/concierge" className="learn-more">
                 Learn More →

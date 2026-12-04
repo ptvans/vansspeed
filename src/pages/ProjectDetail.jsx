@@ -3,6 +3,14 @@ import { getProjectBySlug } from '../data/projects'
 import { useState } from 'react'
 import './ProjectDetail.css'
 
+const specLabels = [
+  ['engine', 'Engine'],
+  ['transmission', 'Transmission'],
+  ['ac', 'A/C'],
+  ['color', 'Exterior Color'],
+  ['interior', 'Interior']
+]
+
 function ProjectDetail() {
   const { slug } = useParams()
   const project = getProjectBySlug(slug)
@@ -76,92 +84,118 @@ function ProjectDetail() {
             {project.restorationNote && <p>{project.restorationNote}</p>}
           </div>
 
-          <div className="detail-section">
-            <h2>Specifications</h2>
-            <ul className="specs-list">
-              <li><strong>Engine:</strong> {project.originalSpecs.engine}</li>
-              <li><strong>Transmission:</strong> {project.originalSpecs.transmission}</li>
-              <li><strong>A/C:</strong> {project.originalSpecs.ac}</li>
-              <li><strong>Exterior Color:</strong> {project.originalSpecs.color}</li>
-              <li><strong>Interior:</strong> {project.originalSpecs.interior}</li>
-            </ul>
-          </div>
-
-          <div className="detail-section">
-            <h2>Restoration Work</h2>
-
-            {project.restorationWork.bodyExterior.length > 0 && (
-              <div className="restoration-category">
-                <h4>Body & Exterior</h4>
-                <ul>
-                  {project.restorationWork.bodyExterior.map((item, idx) => (
-                    <li key={idx}>{item}</li>
+          {Object.keys(project.originalSpecs).length > 0 && (
+            <div className="detail-section">
+              <h2>Specifications</h2>
+              <ul className="specs-list">
+                {specLabels
+                  .filter(([key]) => project.originalSpecs[key])
+                  .map(([key, label]) => (
+                    <li key={key}><strong>{label}:</strong> {project.originalSpecs[key]}</li>
                   ))}
-                </ul>
-              </div>
-            )}
+              </ul>
+            </div>
+          )}
 
-            {project.restorationWork.interior.length > 0 && (
-              <div className="restoration-category">
-                <h4>Interior</h4>
-                <ul>
-                  {project.restorationWork.interior.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+          {Object.values(project.restorationWork).some(items => items.length > 0) && (
+            <div className="detail-section">
+              <h2>Restoration Work</h2>
 
-            {project.restorationWork.engineBay.length > 0 && (
-              <div className="restoration-category">
-                <h4>Engine Bay</h4>
-                <ul>
-                  {project.restorationWork.engineBay.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              {project.restorationWork.bodyExterior.length > 0 && (
+                <div className="restoration-category">
+                  <h4>Body & Exterior</h4>
+                  <ul>
+                    {project.restorationWork.bodyExterior.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {project.restorationWork.engineFuel.length > 0 && (
-              <div className="restoration-category">
-                <h4>Engine & Fuel System</h4>
-                <ul>
-                  {project.restorationWork.engineFuel.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              {project.restorationWork.interior.length > 0 && (
+                <div className="restoration-category">
+                  <h4>Interior</h4>
+                  <ul>
+                    {project.restorationWork.interior.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {project.restorationWork.chassis.length > 0 && (
-              <div className="restoration-category">
-                <h4>Chassis</h4>
-                <ul>
-                  {project.restorationWork.chassis.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+              {project.restorationWork.engineBay.length > 0 && (
+                <div className="restoration-category">
+                  <h4>Engine Bay</h4>
+                  <ul>
+                    {project.restorationWork.engineBay.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-            {project.restorationWork.maintenance.length > 0 && (
-              <div className="restoration-category">
-                <h4>Maintenance</h4>
-                <ul>
-                  {project.restorationWork.maintenance.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+              {project.restorationWork.engineFuel.length > 0 && (
+                <div className="restoration-category">
+                  <h4>Engine & Fuel System</h4>
+                  <ul>
+                    {project.restorationWork.engineFuel.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.restorationWork.chassis.length > 0 && (
+                <div className="restoration-category">
+                  <h4>Chassis</h4>
+                  <ul>
+                    {project.restorationWork.chassis.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {project.restorationWork.maintenance.length > 0 && (
+                <div className="restoration-category">
+                  <h4>Maintenance</h4>
+                  <ul>
+                    {project.restorationWork.maintenance.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
 
           {project.modifications.length > 0 && (
             <div className="detail-section">
               <h2>Modifications</h2>
               <ul className="modifications-list">
                 {project.modifications.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.includedParts && (
+            <div className="detail-section">
+              <h2>Included Parts</h2>
+              <ul className="modifications-list">
+                {project.includedParts.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.needs && (
+            <div className="detail-section">
+              <h2>Needs</h2>
+              <ul className="modifications-list">
+                {project.needs.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
               </ul>
