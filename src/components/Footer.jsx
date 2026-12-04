@@ -1,5 +1,4 @@
 import './Footer.css'
-import logoOriginal from '../images/logos/logo-original.png'
 
 function Footer() {
   const currentYear = new Date().getFullYear()
@@ -9,7 +8,7 @@ function Footer() {
       <div className="container">
         <div className="footer-content">
           <div className="footer-section">
-            <img src={logoOriginal} alt="Van's Speed Shop" className="footer-logo" />
+            <h3>Van's Speed Shop</h3>
             <p>Expert automotive restoration and concierge car buying services</p>
           </div>
           <div className="footer-section">
@@ -28,7 +27,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; {currentYear} Helenus Restoration, LLC (DBA Van's Speed Shop). All rights reserved.</p>
+          <p>&copy; {currentYear} Van's Speed Shop. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -16,231 +16,7 @@ import saab15 from '../images/saab-9-2x/DSC01484-scaled.jpg'
 import saab16 from '../images/saab-9-2x/DSC01485-2048x1365.jpg'
 import saab17 from '../images/saab-9-2x/DSC01487-2048x1365.jpg'
 
-import camaro1 from '../images/2017-camaro/cramro-0-81.jpg'
-import camaro2 from '../images/2017-camaro/cramro-0-40.jpg'
-import camaro3 from '../images/2017-camaro/cramro-0-43.jpg'
-import camaro4 from '../images/2017-camaro/cramro-0-44.jpg'
-import camaro5 from '../images/2017-camaro/cramro-0-45.jpg'
-import camaro6 from '../images/2017-camaro/cramro-0-47.jpg'
-import camaro7 from '../images/2017-camaro/cramro-0-48.jpg'
-import camaro8 from '../images/2017-camaro/cramro-0-49.jpg'
-import camaro9 from '../images/2017-camaro/cramro-0-50.jpg'
-import camaro10 from '../images/2017-camaro/cramro-0-55.jpg'
-import camaro11 from '../images/2017-camaro/cramro-0-59.jpg'
-import camaro12 from '../images/2017-camaro/cramro-0-60.jpg'
-import camaro13 from '../images/2017-camaro/cramro-0-62.jpg'
-import camaro14 from '../images/2017-camaro/cramro-0-63.jpg'
-import camaro15 from '../images/2017-camaro/cramro-0-65.jpg'
-import camaro16 from '../images/2017-camaro/cramro-0-66.jpg'
-import camaro17 from '../images/2017-camaro/cramro-0-67.jpg'
-import camaro18 from '../images/2017-camaro/cramro-0-69.jpg'
-import camaro19 from '../images/2017-camaro/cramro-0-70.jpg'
-import camaro20 from '../images/2017-camaro/cramro-0-71.jpg'
-import camaro21 from '../images/2017-camaro/cramro-0-72.jpg'
-import camaro22 from '../images/2017-camaro/cramro-0-75.jpg'
-import camaro23 from '../images/2017-camaro/cramro-0-78.jpg'
-import camaro24 from '../images/2017-camaro/cramro-0-80.jpg'
-import camaro25 from '../images/2017-camaro/DSC00421.jpg'
-
-import saab18 from '../images/saab-9-2x/DSC01363.jpg'
-import saab19 from '../images/saab-9-2x/DSC01371.jpg'
-import saab20 from '../images/saab-9-2x/DSC01383.jpg'
-import saab21 from '../images/saab-9-2x/DSC01457.jpg'
-import saab22 from '../images/saab-9-2x/DSC01461.jpg'
-import saab23 from '../images/saab-9-2x/DSC01463.jpg'
-import saab24 from '../images/saab-9-2x/DSC01464.jpg'
-import saab25 from '../images/saab-9-2x/DSC01465.jpg'
-import saab26 from '../images/saab-9-2x/DSC01483.jpg'
-import saab27 from '../images/saab-9-2x/DSC01490.jpg'
-import camaro26 from '../images/2017-camaro/cramro-0-41.jpg'
-import photoComingSoon from '../images/photo-coming-soon.svg'
-
-// Photos in these folders are picked up automatically (add more with scripts/import-photos.sh)
-const vehiclePhotos = import.meta.glob(
-  '../images/{1968-firebird,1977-datsun-280z,geo-tracker,viggen-3-door,viggen-5-door,saab-9-5-aero}/*.jpg',
-  { eager: true, import: 'default' }
-)
-
-// All photos for a folder, with the named cover shots first
-function photos(folder, ...first) {
-  const prefix = `../images/${folder}/`
-  const rank = path => {
-    const index = first.indexOf(path.slice(prefix.length))
-    return index === -1 ? first.length : index
-  }
-  const images = Object.keys(vehiclePhotos)
-    .filter(path => path.startsWith(prefix))
-    .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
-    .map(path => vehiclePhotos[path])
-
-  return { imageUrl: images[0] ?? photoComingSoon, images }
-}
-
-const noWork = {
-  bodyExterior: [],
-  interior: [],
-  engineBay: [],
-  engineFuel: [],
-  chassis: [],
-  maintenance: []
-}
-
 export const projects = [
-  {
-    id: 5,
-    slug: "2000-saab-9-3-viggen-3-door",
-    title: "2000 Saab 9-3 Viggen (3-Door)",
-    category: "For Sale",
-    price: "$3,500",
-    mileage: "205,000 miles",
-    specs: "2000 Saab 9-3 Viggen 3-door",
-    ...photos('viggen-3-door', 'IMG_6347.jpg', 'saab-3-door.jpg'),
-    originalSpecs: {
-      color: "Silver (front bumper is Steel Grey)"
-    },
-    history: "A California 2000 Saab 9-3 Viggen 3-door with 205,000 miles. Body, interior and front bumper are in good condition, and the car rides on original Viggen wheels.",
-    rustInspection: "",
-    restorationNote: "This one is a work in progress and comes with a large stockpile of Viggen parts.",
-    restorationWork: {
-      ...noWork,
-      bodyExterior: ["New windshield"],
-      interior: [
-        "9-5 Aero driver seat (temporary, until a nice quality Viggen driver seat is found)",
-        "Newer Viggen passenger seat in nice condition"
-      ],
-      chassis: ["New front and rear rotors"]
-    },
-    includedParts: [
-      "New remanufactured steering rack",
-      "Brake master cylinder (rare)",
-      "New TD-04 turbo",
-      "BSR exhaust components",
-      "Stock exhaust components"
-    ],
-    needs: [
-      "Calipers",
-      "Air intake box",
-      "Turbo installation",
-      "Exhaust installation",
-      "Rear shocks"
-    ],
-    modifications: []
-  },
-  {
-    id: 6,
-    slug: "2000-saab-9-3-viggen-5-door",
-    title: "2000 Saab 9-3 Viggen (5-Door)",
-    category: "For Sale",
-    price: "$4,500",
-    mileage: "217,000 miles",
-    specs: "2000 Saab 9-3 Viggen 5-door",
-    ...photos('viggen-5-door', 'IMG_7790.jpg', 'IMG_7954.jpg'),
-    originalSpecs: {
-      color: "Silver"
-    },
-    history: "A California 2000 Saab 9-3 Viggen 5-door with 217,000 miles and 20 years with the same owner. Stock and unmodified.",
-    rustInspection: "",
-    restorationNote: "The interior and front bumper are in good condition. The body shows normal wear with some dings and dents. The 9-5 Aero wheels are in poor condition with curb rash. The front tires are new budget-brand tires; the rear tires are mismatched following a screw puncture.",
-    restorationWork: noWork,
-    modifications: []
-  },
-  {
-    id: 7,
-    slug: "2002-saab-9-5-aero",
-    title: "2002 Saab 9-5 Aero",
-    category: "In Collection",
-    price: "N/A",
-    mileage: "N/A",
-    specs: "2002 Saab 9-5 Aero",
-    ...photos('saab-9-5-aero'),
-    originalSpecs: {},
-    history: "Details and photos coming soon.",
-    rustInspection: "",
-    restorationNote: "",
-    restorationWork: noWork,
-    modifications: []
-  },
-  {
-    id: 8,
-    slug: "1993-geo-tracker",
-    title: "1993 Geo Tracker",
-    category: "Sold",
-    price: "$5,000",
-    mileage: "N/A",
-    specs: "1993 Geo Tracker 2-door 2WD convertible",
-    ...photos('geo-tracker', 'IMG_6373.jpg', 'IMG_4135.jpg', 'IMG_6355.jpg', 'IMG_4133.jpg', 'scotts-valley-portrait.jpg', 'IMG_6361.jpg', 'IMG_6360.jpg'),
-    originalSpecs: {
-      engine: "1.6L 8-valve 4-cylinder, single point fuel injection, 80 horsepower, 94 lb-ft torque",
-      transmission: "Automatic",
-      color: "Yellow with lavender, pink and purple graphics",
-      interior: "Yellow and black cloth, seats four"
-    },
-    history: "This 2-door, 2WD 1993 Tracker convertible spent recent years in San Francisco and Santa Cruz as a local runabout before moving to the Sierra foothills. The 1.6L 8-valve is considered more robust than the later 16-valve 4-cylinder.",
-    rustInspection: "",
-    restorationNote: "The soft top's front section quickly flips back for an open-roof experience, or the top can be fully removed for full open-air driving.",
-    restorationWork: noWork,
-    modifications: [
-      "Period-correct American Racing Equipment directional saw blade wheels",
-      "Plus-size Toyo Open Country all-terrain tires"
-    ]
-  },
-  {
-    id: 4,
-    slug: "2017-camaro-1le",
-    title: "2017 Camaro 1LE",
-    category: "Sold",
-    price: "$24,500",
-    mileage: "34,900 miles",
-    specs: "2017 Chevrolet Camaro V6 1LT with 1LE package, 6MT",
-    imageUrl: camaro1,
-    images: [camaro1, camaro2, camaro3, camaro4, camaro5, camaro6, camaro7, camaro8, camaro9, camaro10, camaro11, camaro12, camaro13, camaro14, camaro15, camaro16, camaro17, camaro18, camaro19, camaro20, camaro21, camaro22, camaro23, camaro24, camaro25, camaro26],
-    originalSpecs: {
-      engine: "3.6L V6 @ 335 Horsepower",
-      transmission: "6-Speed Manual Transmission",
-      ac: "Dual-Zone Automatic Climate Control",
-      color: "Silver Ice Metallic",
-      interior: "Jet Black Interior"
-    },
-    history: "This 2017 Camaro 1LT comes equipped with the desirable 1LE Track Performance Package, transforming the already capable Camaro into a track-ready machine. The 1LE package adds performance suspension, Brembo brakes, and aggressive styling cues including the satin black hood wrap and rear spoiler.",
-    rustInspection: "",
-    restorationNote: "A very clean example of the sixth-generation Camaro with the 1LE package. Well-maintained with regular service history.",
-    restorationWork: {
-      bodyExterior: [
-        "Exterior in excellent condition",
-        "1LE satin black hood wrap and graphics",
-        "1LE rear spoiler",
-        "20-inch forged aluminum wheels"
-      ],
-      interior: [
-        "Jet Black interior in excellent condition",
-        "Chevrolet MyLink infotainment system",
-        "Rear vision camera",
-        "All electronics functioning properly"
-      ],
-      engineBay: [
-        "Engine bay clean and well-maintained",
-        "All fluids at proper levels"
-      ],
-      engineFuel: [
-        "3.6L V6 LGX engine",
-        "335 horsepower, 284 lb-ft torque",
-        "Direct injection fuel system"
-      ],
-      chassis: [
-        "1LE performance suspension with FE3 dampers",
-        "Brembo four-piston front brakes",
-        "Heavy-duty cooling system",
-        "Performance exhaust with dual-mode"
-      ],
-      maintenance: [
-        "Regular oil changes performed",
-        "All scheduled maintenance up to date",
-        "Fresh brake fluid",
-        "New tires with good tread remaining"
-      ]
-    },
-    modifications: []
-  },
   {
     id: 1,
     slug: "1977-datsun-280z",
@@ -249,7 +25,8 @@ export const projects = [
     price: "$33,000",
     mileage: "40,600 miles (TMU)",
     specs: "Late-1977 280z 5-speed",
-    ...photos('1977-datsun-280z', 'IMG_7532.jpg', 'IMG_9088.jpg'),
+    imageUrl: "https://via.placeholder.com/600x400?text=1977+Datsun+280z",
+    images: [],
     originalSpecs: {
       engine: "2.8L inline 6-cylinder @ 170 Horsepower",
       transmission: "5-Speed Manual Transmission",
@@ -317,7 +94,8 @@ export const projects = [
     price: "N/A",
     mileage: "N/A",
     specs: "1968 Firebird with modern performance upgrades",
-    ...photos('1968-firebird', 'firebird-01.jpg'),
+    imageUrl: "https://via.placeholder.com/600x400?text=1968+Firebird+Restomod",
+    images: [],
     originalSpecs: {
       engine: "6.2L hot-cammed LS3, rated at 500 horsepower",
       transmission: "4L60E automatic transmission",
@@ -374,7 +152,7 @@ export const projects = [
     mileage: "N/A",
     specs: "Turbocharged AWD Sport Wagon",
     imageUrl: saab1,
-    images: [saab1, saab2, saab3, saab4, saab5, saab6, saab7, saab8, saab9, saab10, saab11, saab12, saab13, saab14, saab15, saab16, saab17, saab18, saab19, saab20, saab21, saab22, saab23, saab24, saab25, saab26, saab27],
+    images: [saab1, saab2, saab3, saab4, saab5, saab6, saab7, saab8, saab9, saab10, saab11, saab12, saab13, saab14, saab15, saab16, saab17],
     originalSpecs: {
       engine: "2.0L Turbocharged Flat-4 @ 227 Horsepower",
       transmission: "5-Speed Manual Transmission",

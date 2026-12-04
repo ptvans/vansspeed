@@ -8,10 +8,6 @@
   z-index: 100;
 }
 
-.container .header {
-  margin: 0 5%;
-}
-
 .nav {
   display: flex;
   justify-content: space-between;
