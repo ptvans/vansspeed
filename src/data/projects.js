@@ -42,11 +42,22 @@ import camaro23 from '../images/2017-camaro/cramro-0-78.jpg'
 import camaro24 from '../images/2017-camaro/cramro-0-80.jpg'
 import camaro25 from '../images/2017-camaro/DSC00421.jpg'
 
+import saab18 from '../images/saab-9-2x/DSC01363.jpg'
+import saab19 from '../images/saab-9-2x/DSC01371.jpg'
+import saab20 from '../images/saab-9-2x/DSC01383.jpg'
+import saab21 from '../images/saab-9-2x/DSC01457.jpg'
+import saab22 from '../images/saab-9-2x/DSC01461.jpg'
+import saab23 from '../images/saab-9-2x/DSC01463.jpg'
+import saab24 from '../images/saab-9-2x/DSC01464.jpg'
+import saab25 from '../images/saab-9-2x/DSC01465.jpg'
+import saab26 from '../images/saab-9-2x/DSC01483.jpg'
+import saab27 from '../images/saab-9-2x/DSC01490.jpg'
+import camaro26 from '../images/2017-camaro/cramro-0-41.jpg'
 import photoComingSoon from '../images/photo-coming-soon.svg'
 
 // Photos in these folders are picked up automatically (add more with scripts/import-photos.sh)
 const vehiclePhotos = import.meta.glob(
-  '../images/{geo-tracker,viggen-3-door,viggen-5-door,saab-9-5-aero}/*.jpg',
+  '../images/{1968-firebird,1977-datsun-280z,geo-tracker,viggen-3-door,viggen-5-door,saab-9-5-aero}/*.jpg',
   { eager: true, import: 'default' }
 )
 
@@ -182,7 +193,7 @@ export const projects = [
     mileage: "34,900 miles",
     specs: "2017 Chevrolet Camaro V6 1LT with 1LE package, 6MT",
     imageUrl: camaro1,
-    images: [camaro1, camaro2, camaro3, camaro4, camaro5, camaro6, camaro7, camaro8, camaro9, camaro10, camaro11, camaro12, camaro13, camaro14, camaro15, camaro16, camaro17, camaro18, camaro19, camaro20, camaro21, camaro22, camaro23, camaro24, camaro25],
+    images: [camaro1, camaro2, camaro3, camaro4, camaro5, camaro6, camaro7, camaro8, camaro9, camaro10, camaro11, camaro12, camaro13, camaro14, camaro15, camaro16, camaro17, camaro18, camaro19, camaro20, camaro21, camaro22, camaro23, camaro24, camaro25, camaro26],
     originalSpecs: {
       engine: "3.6L V6 @ 335 Horsepower",
       transmission: "6-Speed Manual Transmission",
@@ -238,8 +249,7 @@ export const projects = [
     price: "$33,000",
     mileage: "40,600 miles (TMU)",
     specs: "Late-1977 280z 5-speed",
-    imageUrl: "https://via.placeholder.com/600x400?text=1977+Datsun+280z",
-    images: [],
+    ...photos('1977-datsun-280z', 'IMG_7532.jpg', 'IMG_9088.jpg'),
     originalSpecs: {
       engine: "2.8L inline 6-cylinder @ 170 Horsepower",
       transmission: "5-Speed Manual Transmission",
@@ -307,8 +317,7 @@ export const projects = [
     price: "N/A",
     mileage: "N/A",
     specs: "1968 Firebird with modern performance upgrades",
-    imageUrl: "https://via.placeholder.com/600x400?text=1968+Firebird+Restomod",
-    images: [],
+    ...photos('1968-firebird', 'firebird-01.jpg'),
     originalSpecs: {
       engine: "6.2L hot-cammed LS3, rated at 500 horsepower",
       transmission: "4L60E automatic transmission",
@@ -365,7 +374,7 @@ export const projects = [
     mileage: "N/A",
     specs: "Turbocharged AWD Sport Wagon",
     imageUrl: saab1,
-    images: [saab1, saab2, saab3, saab4, saab5, saab6, saab7, saab8, saab9, saab10, saab11, saab12, saab13, saab14, saab15, saab16, saab17],
+    images: [saab1, saab2, saab3, saab4, saab5, saab6, saab7, saab8, saab9, saab10, saab11, saab12, saab13, saab14, saab15, saab16, saab17, saab18, saab19, saab20, saab21, saab22, saab23, saab24, saab25, saab26, saab27],
     originalSpecs: {
       engine: "2.0L Turbocharged Flat-4 @ 227 Horsepower",
       transmission: "5-Speed Manual Transmission",
