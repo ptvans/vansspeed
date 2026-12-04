@@ -69,7 +69,7 @@ function ProjectDetail() {
             <p className="mileage">{project.mileage}</p>
           )}
           {project.price !== "N/A" && (
-            <p className="price">Offered for Sale at {project.price}</p>
+            <p className="price">{project.category === 'Sold' ? 'Sold:' : 'Offered for Sale at'} {project.price}</p>
           )}
           <p className="contact">Contact: <a href="mailto:info@vansspeed.com">Email Us</a></p>
         </div>
