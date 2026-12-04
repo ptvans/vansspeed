@@ -71,7 +71,6 @@ function ProjectDetail() {
           {project.price !== "N/A" && (
             <p className="price">{project.category === 'Sold' ? 'Sold:' : 'Offered for Sale at'} {project.price}</p>
           )}
-          <p className="contact">Contact: <a href="mailto:thomhvans@gmail.com">Email Us</a></p>
         </div>
       </section>
 
